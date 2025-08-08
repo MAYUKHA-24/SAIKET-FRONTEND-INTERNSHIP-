@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)http://127.0.0.1:5500/responsive%20webpage.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Responsive Layout — Working Sidebar</title>
+<link href="./Advanced Responsive Layout — Working Sidebar_files/css2" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    min-height:100vh;
+    background:#f4f7fb;
+  }
+
+  /* Header */
+  header{
+    background:linear-gradient(90deg,#4e54c8,#8f94fb);
+    color:#fff;
+    padding:1rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+  }
+  header h1{font-size:1.25rem;margin:0}
+  .menu-toggle{
+    display:none;
+    font-size:1.6rem;
+    cursor:pointer;
+    user-select:none;
+  }
+
+  /* Layout container */
+  .container{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:1rem;
+    padding:1rem;
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+  }
+
+  /* Sidebar */
+  aside{
+    background:#fff;
+    padding:1rem;
+    border-radius:10px;
+    box-shadow:0 6px 18px rgba(15,63,94,0.06);
+    transition:transform .25s ease;
+    height:fit-content;
+  }
+  nav ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  .nav-item{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    padding:10px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    color:#102a43;
+    transition:background .15s ease, color .15s ease, transform .12s ease;
+    outline: none;
+  }
+  .nav-item:hover{background: rgba(78,84,200,0.06); transform: translateY(-2px)}
+  .nav-item:focus{box-shadow:0 0 0 3px rgba(78,84,200,0.12)}
+  .nav-item.active{
+    background:linear-gradient(90deg,#eef3ff,#eef9ff);
+    color:#2b3a8c;
+    font-weight:600;
+  }
+
+  /* Main */
+  main{
+    background:#fff;
+    padding:1.25rem;
+    border-radius:10px;
+    box-shadow:0 6px 18px rgba(15,63,94,0.06);
+    min-height:320px;
+  }
+  main h2{margin-top:0;font-size:1.6rem}
+  .muted{ color:#6b7280; margin-top:0.25rem }
+
+  /* Footer */
+  footer{
+    background:linear-gradient(90deg,#4e54c8,#8f94fb);
+    color:white;
+    text-align:center;
+    padding:0.9rem;
+    position:sticky;
+    bottom:0;
+    margin-top:1rem;
+  }
+
+  /* Mobile behaviour */
+  @media (max-width:768px){
+    .container{ grid-template-columns: 1fr; padding:12px }
+    aside{
+      position:fixed;
+      left:0;
+      top:64px;
+      height:calc(100vh - 64px);
+      width:260px;
+      transform:translateX(-110%);
+      z-index:1200;
+      overflow:auto;
+    }
+    aside.active{ transform:translateX(0) }
+    .menu-toggle{ display:block }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Advanced Website</h1>
+  <span class="menu-toggle" id="menuToggle" aria-label="Toggle menu" role="button" tabindex="0">☰</span>
+</header>
+
+<div class="container">
+  <aside id="sidebar" aria-label="Sidebar navigation">
+    <nav>
+      <ul>
+        <li class="nav-item active" data-key="home" tabindex="0" role="button">🏠 <span>Home</span></li>
+        <li class="nav-item" data-key="about" tabindex="0" role="button">📄 <span>About</span></li>
+        <li class="nav-item" data-key="services" tabindex="0" role="button">🛠 <span>Services</span></li>
+        <li class="nav-item" data-key="projects" tabindex="0" role="button">📁 <span>Projects</span></li>
+        <li class="nav-item" data-key="contact" tabindex="0" role="button">📞 <span>Contact</span></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="mainContent" tabindex="0" aria-live="polite">
+      <h2>Welcome</h2>
+      <p class="muted">This is the homepage. Click the items on the left to change this content.</p>
+      <p>Our site features a sticky header, collapsible sidebar on mobile, and accessible controls.</p></main>
+</div>
+
+<footer>
+  © 2025 My Website — built with accessible responsive layout
+</footer>
+
+<script>
+  // Content map: modify text/html for each section as needed
+  const CONTENT = {
+    home: `
+      <h2>Welcome</h2>
+      <p class="muted">This is the homepage. Click the items on the left to change this content.</p>
+      <p>Our site features a sticky header, collapsible sidebar on mobile, and accessible controls.</p>`,
+
+    about: `
+      <h2>About Us</h2>
+      <p class="muted">Short introduction about the organization or yourself.</p>
+      <p>We focus on building responsive and accessible web experiences.</p>`,
+
+    services: `
+      <h2>Services</h2>
+      <p class="muted">What we offer</p>
+      <ul>
+        <li>UI/UX Design</li>
+        <li>Front-end Development</li>
+        <li>Data Visualization</li>
+      </ul>`,
+
+    projects: `
+      <h2>Projects</h2>
+      <p class="muted">Selected works and portfolio highlights.</p>
+      <p>Project A — Data Dashboard • Project B — E-commerce UI • Project C — Interactive Visualization</p>`,
+
+    contact: `
+      <h2>Contact</h2>
+      <p class="muted">Get in touch</p>
+      <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>`
+  };
+
+  const sidebar = document.getElementById('sidebar');
+  const mainContent = document.getElementById('mainContent');
+  const menuToggle = document.getElementById('menuToggle');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  // Render content into main area
+  function renderContent(key){
+    if(!CONTENT[key]) key = 'home';
+    mainContent.innerHTML = CONTENT[key];
+    // update active class
+    navItems.forEach(i => i.classList.toggle('active', i.dataset.key === key));
+  }
+
+  // Toggle sidebar (used on mobile)
+  function toggleSidebar(){
+    sidebar.classList.toggle('active');
+  }
+
+  // Attach event listeners to nav items (click + keyboard accessibility)
+  navItems.forEach(item=>{
+    item.addEventListener('click', ()=> {
+      const k = item.dataset.key;
+      renderContent(k);
+      // close sidebar on mobile after selection
+      if(window.innerWidth <= 768) sidebar.classList.remove('active');
+    });
+
+    // keyboard support: Enter or Space triggers click
+    item.addEventListener('keydown', (ev) => {
+      if(ev.key === 'Enter' || ev.key === ' '){
+        ev.preventDefault();
+        item.click();
+      }
+    });
+  });
+
+  // Toggle button for mobile
+  menuToggle.addEventListener('click', toggleSidebar);
+  menuToggle.addEventListener('keydown', (ev) => {
+    if(ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleSidebar(); }
+  });
+
+  // Initialize default content and active nav
+  renderContent('home');
+
+  // Optional: close sidebar if user resizes to desktop
+  window.addEventListener('resize', ()=>{
+    if(window.innerWidth > 768 && sidebar.classList.contains('active')){
+      sidebar.classList.remove('active');
+    }
+  });
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>

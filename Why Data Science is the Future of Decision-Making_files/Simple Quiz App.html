@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- saved from url=(0031)http://127.0.0.1:5500/quiz.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Quiz App</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg, #b0ed4d, #2575fc);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+    .quiz-container {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.95);}
+        to {opacity: 1; transform: scale(1);}
+    }
+    h2 {
+        margin-bottom: 20px;
+        color: #333;
+        font-size: 1.3rem;
+    }
+    .option {
+        margin: 10px 0;
+        background: #f9f9f9;
+        padding: 10px;
+        border-radius: 8px;
+        transition: background 0.3s;
+        cursor: pointer;
+    }
+    .option:hover {
+        background: #e3f2fd;
+    }
+    input[type="radio"] {
+        margin-right: 10px;
+        transform: scale(1.2);
+    }
+    button {
+        background-color: hwb(333 15% 2%);
+        color: white;
+        padding: 12px;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 15px;
+        font-size: 16px;
+        border-radius: 8px;
+        transition: background 0.3s ease-in-out;
+    }
+    button:hover {
+        background-color: hsl(342, 79%, 64%);
+    }
+    .result {
+        text-align: center;
+        font-size: 1.2rem;
+        color: #333;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2 id="question">What does CSS stand for?</h2>
+    <div id="options"><div class="option"><label><input type="radio" name="answer" value="Central Style Sheets"> Central Style Sheets</label></div><div class="option"><label><input type="radio" name="answer" value="Cascading Style Sheets"> Cascading Style Sheets</label></div><div class="option"><label><input type="radio" name="answer" value="Computer Style Sheets"> Computer Style Sheets</label></div><div class="option"><label><input type="radio" name="answer" value="Colorful Style Sheets"> Colorful Style Sheets</label></div></div>
+    <button id="nextBtn">Next</button>
+</div>
+
+<script>
+    const quizData = [
+        {question: "Which language runs in a web browser?", options: ["Java", "C", "Python", "JavaScript"], answer: "JavaScript"},
+        {question: "What does CSS stand for?", options: ["Central Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Colorful Style Sheets"], answer: "Cascading Style Sheets"},
+        {question: "What does HTML stand for?", options: ["Hyper Text Markup Language", "Hyperlinks and Text Markup Language", "Home Tool Markup Language", "Hyper Tool Multi Language"], answer: "Hyper Text Markup Language"},
+        {question: "Which year was JavaScript launched?", options: ["1996", "1995", "1994", "None"], answer: "1995"},
+        {question: "Which company developed JavaScript?", options: ["Netscape", "Microsoft", "Google", "Oracle"], answer: "Netscape"},
+        {question: "Inside which HTML element do we put JavaScript?", options: ["&lt;js&gt;", "&lt;scripting&gt;", "&lt;script&gt;", "&lt;javascript&gt;"], answer: "&lt;script&gt;"},
+        {question: "Which HTML attribute is used to define inline styles?", options: ["font", "styles", "style", "class"], answer: "style"},
+        {question: "Which property is used to change text color in CSS?", options: ["text-color", "font-color", "color", "background-color"], answer: "color"},
+        {question: "How do you write 'Hello World' in an alert box?", options: ["alertBox('Hello World')", "alert('Hello World')", "msgBox('Hello World')", "msg('Hello World')"], answer: "alert('Hello World')"},
+        {question: "How do you create a function in JavaScript?", options: ["function myFunction()", "function:myFunction()", "function = myFunction()", "create.myFunction()"], answer: "function myFunction()"}
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function loadQuestion() {
+        const q = quizData[currentQuestion];
+        questionEl.textContent = q.question;
+        optionsEl.innerHTML = "";
+        q.options.forEach(option => {
+            const optDiv = document.createElement("div");
+            optDiv.classList.add("option");
+            optDiv.innerHTML = `<label><input type="radio" name="answer" value="${option}"> ${option}</label>`;
+            optionsEl.appendChild(optDiv);
+        });
+    }
+
+    nextBtn.addEventListener("click", () => {
+        const selected = document.querySelector('input[name="answer"]:checked');
+        if (!selected) {
+            alert("Please select an answer before proceeding!");
+            return;
+        }
+
+        if (selected.value === quizData[currentQuestion].answer) {
+            score++;
+        }
+
+        currentQuestion++;
+        if (currentQuestion < quizData.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    });
+
+    function showResult() {
+        document.querySelector(".quiz-container").innerHTML = `
+            <div class="result">
+                <h2>Quiz Completed!</h2>
+                <p>Your Score: ${score} / ${quizData.length}</p>
+                <button onclick="location.reload()">Restart Quiz</button>
+            </div>
+        `;
+    }
+
+    loadQuestion();
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
